@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game Studio · Ultimate Game Zone</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .studio {
+      max-width: 1180px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .studio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr 250px;
+      gap: 15px;
+    }
+
+    .panel {
+      background: #111522;
+      border: 1px solid #283149;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+    }
+
+    .panel p,
+    .hint {
+      font-size: 12px;
+      color: #9aa4bc;
+      line-height: 1.5;
+    }
+
+    .panel button,
+    .panel select,
+    .panel input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #36415b;
+      border-radius: 7px;
+      background: #1b2436;
+      color: white;
+    }
+
+    .panel button {
+      cursor: pointer;
+      background: #25334b;
+    }
+
+    .panel button:hover {
+      border-color: #6df3e4;
+    }
+
+    .stage {
+      background: #080d1b;
+      border: 1px solid #39445f;
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      min-height: 460px;
+    }
+
+    .stage canvas {
+      max-width: 100%;
+      background: #0d1424;
+      border: 1px dashed #65718a;
+      touch-action: none;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .toolbar button {
+      background: #1b3440;
+      color: #6df3e4;
+      border: 1px solid #285b58;
+      border-radius: 7px;
+      padding: 9px 13px;
+    }
+
+    .object-list {
+      font-size: 12px;
+      color: #d8def0;
+      max-height: 150px;
+      overflow: auto;
+    }
+
+    .object-list div {
+      padding: 7px;
+      border-bottom: 1px solid #273047;
+    }
+
+    .notice {
+      padding: 10px;
+      background: #132a2a;
+      color: #a7f3df;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 850px) {
+      .studio-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stage {
+        min-height: 340px;
+      }
+
+      .studio-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">◆</span>
+      ULTIMATE <b>GAME ZONE</b>
+    </a>
+    <nav>
+      <a href="index.html">Play Games</a>
+      <a class="active" href="editor.html">Game Studio</a>
+    </nav>
+    <span class="offline-pill">● FREE · NO LOGIN</span>
+  </header>
+
+  <main class="studio">
+
+    <div class="studio-head">
+      <div>
+        <p class="eyebrow">NO-CODE STARTER EDITOR</p>
+        <h1 style="margin:0;font-size:36px">Game Studio</h1>
+        <p class="hint">
+          Create a simple scene by adding shapes, moving them and changing their colours.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <button id="play">▶ Test scene</button>
+        <button id="stop">■ Stop</button>
+        <button id="save">↓ Save project</button>
+        <button id="load">↑ Load project</button>
+        <button id="export">Export scene JSON</button>
+      </div>
+    </div>
+
+    <div class="studio-layout">
+
+      <!-- LEFT PANEL -->
+      <aside class="panel">
+        <h3>ADD OBJECT</h3>
+        <button data-add="player">＋ Player square</button>
+        <button data-add="circle">＋ Coin circle</button>
+        <button data-add="platform">＋ Platform</button>
+        <button data-add="enemy">＋ Enemy square</button>
+
+        <p>Click an object in the scene to select it. Drag to move it.</p>
+
+        <h3 style="margin-top:22px">SCENE OBJECTS</h3>
+        <div class="object-list" id="objects"></div>
+      </aside>
+
+      <!-- CENTER STAGE -->
+      <section class="stage">
+        <canvas id="stage" width="640" height="400"></canvas>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <aside class="panel">
+        <h3>OBJECT PROPERTIES</h3>
+
+        <label class="hint">Name</label>
+        <input id="name" placeholder="Object name">
+
+        <label class="hint">Colour</label>
+        <input id="color" type="color" value="#6df3e4">
+
+        <label class="hint">X position</label>
+        <input id="x" type="number">
+
+        <label class="hint">Y position</label>
+        <input id="y" type="number">
+
+        <label class="hint">Width</label>
+        <input id="w" type="number">
+
+        <label class="hint">Height</label>
+        <input id="h" type="number">
+
+        <button id="apply">Apply changes</button>
+        <button id="delete">Delete selected</button>
+
+        <div class="notice">
+          This is a beginner-friendly starter editor, not the full GDevelop engine.
+          It saves your scene as a local JSON project.
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="editor.js"></script>
+</body>
+</html>
