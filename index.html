@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultimate Game Zone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">◆ ULTIMATE GAME ZONE</a>
+    <nav>
+      <a href="index.html">Play Games</a>
+      <a href="editor.html">Game Studio</a>
+    </nav>
+    <span>FREE · NO LOGIN</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p>YOUR BROWSER. YOUR ARCADE.</p>
+      <h1>PLAY MORE.<br>CREATE MORE.</h1>
+      <p>A free collection of mini-games and a simple game-making studio.</p>
+      <a href="#games">Explore games</a>
+      <a href="editor.html">Open Game Studio</a>
+    </section>
+
+    <section class="stats">
+      <div>10 MINI GAMES</div>
+      <div>0 LOGINS NEEDED</div>
+      <div>∞ IDEAS TO BUILD</div>
+    </section>
+
+    <section id="games">
+      <h2>Choose your game</h2>
+      <input id="search" placeholder="Search games...">
+      <div id="filters">
+        <button data-cat="All">All games</button>
+        <button data-cat="Arcade">Arcade</button>
+        <button data-cat="Puzzle">Puzzle</button>
+        <button data-cat="Action">Action</button>
+        <button data-cat="Sports">Sports</button>
+      </div>
+      <div id="game-grid"></div>
+    </section>
+
+    <section class="studio-banner">
+      <h2>Make your own game.</h2>
+      <a href="editor.html">Launch Game Studio</a>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
